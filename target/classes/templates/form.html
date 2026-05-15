@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Store - Formulário</title>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-radius: 12px;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --danger-color: #ef4444;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+        .form-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+        }
+        .form-container h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        .error {
+            color: var(--danger-color);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2 th:text="${car.id == null ? 'Novo Carro' : 'Editar Carro'}">Novo Carro</h2>
+
+    <form th:action="@{/cars}" th:object="${car}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-group">
+            <label for="name">Nome</label>
+            <input type="text" id="name" th:field="*{name}" />
+            <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Erro no nome</span>
+        </div>
+
+        <div class="form-group">
+            <label for="brand">Marca</label>
+            <input type="text" id="brand" th:field="*{brand}" />
+            <span class="error" th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}">Erro na marca</span>
+        </div>
+
+        <div class="form-group">
+            <label for="model">Modelo</label>
+            <input type="text" id="model" th:field="*{model}" />
+            <span class="error" th:if="${#fields.hasErrors('model')}" th:errors="*{model}">Erro no modelo</span>
+        </div>
+
+        <div class="form-group">
+            <label for="color">Cor</label>
+            <input type="text" id="color" th:field="*{color}" />
+            <span class="error" th:if="${#fields.hasErrors('color')}" th:errors="*{color}">Erro na cor</span>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <div class="form-group" style="flex: 1;">
+                <label for="year">Ano</label>
+                <input type="text" id="year" th:field="*{year}" />
+                <span class="error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}">Erro no ano</span>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="modelYear">Ano do Modelo</label>
+                <input type="text" id="modelYear" th:field="*{modelYear}" />
+                <span class="error" th:if="${#fields.hasErrors('modelYear')}" th:errors="*{modelYear}">Erro</span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a th:href="@{/}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
